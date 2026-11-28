@@ -1,0 +1,8 @@
+{
+  "name": "PLANIT",
+  "description": "Productividad consciente y planificación diaria local-first. Tu tiempo, tus metas, tu organización.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

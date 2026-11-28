@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "surface-bright": "#fcf8ff",
+        "secondary-fixed": "#e3e0f9",
+        "surface-dim": "#d9d7f9",
+        "inverse-on-surface": "#f2efff",
+        "tertiary-container": "#007953",
+        "surface-container": "#efecff",
+        "secondary": "#5e5c72",
+        "secondary-fixed-dim": "#c7c4dd",
+        "on-tertiary": "#ffffff",
+        "surface-container-low": "#f5f2ff",
+        "background": "#fcf8ff",
+        "on-primary-container": "#ede8ff",
+        "on-primary": "#ffffff",
+        "tertiary-fixed": "#6ffbbe",
+        "surface-tint": "#5a48cd",
+        "on-secondary-fixed-variant": "#464559",
+        "on-error-container": "#93000a",
+        "on-secondary-fixed": "#1b1a2c",
+        "outline": "#787585",
+        "outline-variant": "#c9c4d6",
+        "on-secondary": "#ffffff",
+        "on-background": "#191932",
+        "on-tertiary-container": "#9affcd",
+        "tertiary": "#005e3f",
+        "surface-variant": "#e2dfff",
+        "on-surface-variant": "#474554",
+        "secondary-container": "#e1ddf6",
+        "on-tertiary-fixed-variant": "#005236",
+        "tertiary-fixed-dim": "#4edea3",
+        "on-surface": "#191932",
+        "surface-container-high": "#e8e5ff",
+        "on-primary-fixed": "#170065",
+        "on-primary-fixed-variant": "#422cb4",
+        "on-secondary-container": "#626076",
+        "inverse-surface": "#2e2e48",
+        "primary": "#4d3abf",
+        "on-tertiary-fixed": "#002113",
+        "surface-container-lowest": "#ffffff",
+        "error": "#ba1a1a",
+        "primary-container": "#6655d9",
+        "surface": "#fcf8ff",
+        "on-error": "#ffffff",
+        "surface-container-highest": "#e2dfff",
+        "inverse-primary": "#c7bfff",
+        "primary-fixed": "#e4dfff",
+        "error-container": "#ffdad6",
+        "primary-fixed-dim": "#c7bfff"
+      },
+      "borderRadius": {
+        "DEFAULT": "1rem",
+        "lg": "2rem",
+        "xl": "3rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "gutter-sm": "0.75rem",
+        "space-md": "1rem",
+        "gutter": "1rem",
+        "space-lg": "1.5rem",
+        "margin": "1.25rem",
+        "space-xl": "2rem",
+        "margin-sm": "1rem",
+        "space-sm": "0.5rem",
+        "space-xs": "0.25rem"
+      },
+      "fontFamily": {
+        "headline-md": ["Inter"],
+        "headline-xl": ["Inter"],
+        "label-md": ["Inter"],
+        "body-lg": ["Inter"],
+        "label-lg": ["Inter"],
+        "body-sm": ["Inter"],
+        "headline-sm": ["Inter"],
+        "label-sm": ["Inter"],
+        "headline-lg": ["Inter"],
+        "body-md": ["Inter"]
+      },
+      "fontSize": {
+        "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+        "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+        "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+      }
+    }
+  }
+};</script><style>
+@layer base {
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+}
+::-webkit-scrollbar { display: none; }
+
+/* Staggered entrance animations for serene splash */
+@keyframes fadeInScaleUp {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.08); opacity: 0.65; }
+}
+
+@keyframes shimmerGlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.anim-stagger-1 { animation: fadeInScaleUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.anim-stagger-2 { animation: fadeInScaleUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+.anim-stagger-3 { animation: fadeInScaleUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+.anim-stagger-4 { animation: fadeInScaleUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
+.anim-stagger-5 { animation: fadeInScaleUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
+
+.pulse-breath {
+  animation: gentlePulse 3.5s ease-in-out infinite;
+}
+
+.shimmer-active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  animation: shimmerGlow 1.8s infinite;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style></head><body class="bg-[#191932] text-on-surface antialiased min-h-screen flex flex-col justify-center items-center"><main class="flex flex-col flex-1 w-full max-w-md mx-auto min-h-screen bg-background relative overflow-hidden shadow-2xl pt-safe pb-safe"><div class="flex flex-col w-full relative overflow-hidden select-none">
+<!-- Interactive Floating Replay Transition Controller -->
+<aside aria-label="Controles de previsualización" class="fixed top-4 right-4 z-50">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface rounded-full shadow-lg hover:bg-inverse-surface active:scale-95 transition-all duration-200 font-label-md text-label-md" id="replayTransitionBtn" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">replay</span>
+<span>Repetir transición</span>
+</button>
+</aside>
+<!-- ========================================== -->
+<!-- LAYER 1: SPLASH SCREEN (Initial View)     -->
+<!-- ========================================== -->
+<section aria-label="Pantalla de bienvenida PLANIT" class="absolute inset-0 z-40 flex flex-col justify-between p-margin transition-all duration-700 ease-out cursor-pointer overflow-hidden" id="splashLayer">
+<!-- Immersive Serene Background with gradient overlay -->
+<div class="absolute inset-0 -z-10 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrCurKFjXhD6wZUHdASmpoyeDR0p0NQ1zNE69gicLQMEZC7HKrM28df8k7kJ2MI8LrEe_lxlZ4f5dpIl-yRirssC4QFnOK4CZ1vj_8sX66uLeuyy3Gu53DOQPphp6I-8I-VHPxvE_P_-2sPSsQgTAIg45R8cN-oz1TLShCnBLlBqPzPtXzEP71d77tkw0hZa-ORgrHUOtcNlI17Exl-WH58T-izLl2Gp6pB6n6cjG-_DPA');">
+<div class="absolute inset-0 bg-gradient-to-b from-[#191932]/40 via-surface/60 to-surface"></div>
+</div>
+<!-- Top Navigation Bar in Splash -->
+<header class="w-full flex items-center justify-between pt-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest/80 backdrop-blur-md rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold tracking-wider uppercase">Modo Zen Activo</span>
+</div>
+<button class="px-3.5 py-1.5 bg-surface-container-high/70 backdrop-blur-md text-on-surface-variant rounded-full font-label-md text-label-md hover:bg-surface-container-highest transition-colors" id="skipSplashBtn" type="button">
+        Omitir
+      </button>
+</header>
+<!-- Center Isotype, Typography & Brand Soul -->
+<div class="flex flex-col items-center text-center my-auto px-space-md">
+<!-- Glow Aura + Isotype -->
+<div class="relative flex items-center justify-center mb-6">
+<div class="absolute w-36 h-36 bg-primary-fixed/60 rounded-full blur-2xl pulse-breath -z-10"></div>
+<div class="w-24 h-24 rounded-3xl bg-primary-container flex items-center justify-center shadow-xl text-on-primary transform hover:rotate-3 transition-transform duration-300">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">calendar_clock</span>
+</div>
+</div>
+<!-- App Name & Subtitle -->
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold mb-1">Tu vida en balance</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight mb-2">PLANIT</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[260px] leading-relaxed mb-4">
+        Tu tiempo, tus metas, tu organización
+      </p>
+<!-- Badge "Productividad Consciente" -->
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-secondary-container/70 backdrop-blur-md text-on-secondary-container rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">spa</span>
+<span class="font-label-md text-label-md">Productividad Consciente</span>
+</div>
+</div>
+<!-- Bottom Actions & Animated Progress Bar -->
+<div class="w-full flex flex-col items-center gap-4 pb-4">
+<button class="w-full h-[52px] bg-primary-container text-on-primary rounded-full font-label-lg text-label-lg shadow-lg flex items-center justify-center gap-2 hover:bg-primary active:scale-[0.98] transition-all" id="startNowBtn" type="button">
+<span>Comenzar ya</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Progress Track with Shimmer -->
+<div class="w-full flex flex-col gap-1.5">
+<div class="w-full h-2 bg-surface-variant/80 rounded-full overflow-hidden relative">
+<div class="h-full bg-gradient-to-r from-primary-container via-tertiary-fixed-dim to-primary rounded-full transition-all duration-300 relative overflow-hidden" id="splashProgressBar" style="width: 0%;">
+<div class="absolute inset-0 bg-white/30 shimmer-active"></div>
+</div>
+</div>
+<div class="flex justify-between items-center px-1 text-on-surface-variant font-label-sm text-label-sm">
+<span id="splashStatusText">Iniciando espacio personal...</span>
+<span id="splashPercent">0%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- LAYER 2: FIRST-TIME SETUP / REGISTRATION   -->
+<!-- ========================================== -->
+<main aria-label="Formulario de registro" class="w-full flex flex-col p-margin gap-space-lg opacity-0 pointer-events-none transition-all duration-700 ease-out transform translate-y-8" id="registrationLayer">
+<!-- Header Step Progress -->
+<header class="flex flex-col gap-space-xs mt-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">PLANIT</span>
+</div>
+<span class="px-2.5 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full font-label-sm text-label-sm font-semibold">
+          Paso 1 de 2: Tu perfil local
+        </span>
+</div>
+<div class="mt-3">
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">¡Crea tu espacio de enfoque!</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-normal">
+          Configura tu acceso seguro. Tus datos se guardan 100% en tu dispositivo, sin cuentas invasivas ni nube obligatoria.
+        </p>
+</div>
+</header>
+<!-- Interactive Avatar Selection Module -->
+<section class="flex items-center gap-4 p-space-md bg-surface-container-lowest rounded-2xl shadow-sm">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary-container text-2xl font-bold overflow-hidden shadow-inner" id="avatarPreview">
+<span id="avatarInitial">S</span>
+</div>
+<button aria-label="Cambiar avatar" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" id="avatarCycleBtn" type="button">
+<span class="material-symbols-outlined text-[15px]">photo_camera</span>
+</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Avatar e identidad</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Toca la cámara para alternar íconos o emojis divertidos.</span>
+<div class="flex gap-2 mt-2">
+<button class="avatar-preset-btn px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed" data-val="🌱" type="button">🌱 Zen</button>
+<button class="avatar-preset-btn px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant" data-val="⚡" type="button">⚡ Foco</button>
+<button class="avatar-preset-btn px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant" data-val="🎯" type="button">🎯 Meta</button>
+</div>
+</div>
+</section>
+<!-- Main Registration Form -->
+<form class="flex flex-col gap-space-md" id="planitRegisterForm" onsubmit="event.preventDefault();">
+<!-- Name / Nickname Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5" for="userNameInput">
+<span class="material-symbols-outlined text-[16px] text-primary">person</span>
+<span>Tu nombre o apodo</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-[50px] pl-4 pr-10 bg-surface-container-low text-on-surface rounded-xl font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-0 focus:border-0 shadow-inner" id="userNameInput" placeholder="Ej. Sofía, Mateo o Alex" type="text" value="Sofía"/>
+<button aria-label="Limpiar campo" class="absolute right-3 text-outline hover:text-on-surface" id="clearNameBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</div>
+<!-- Optional Backup Email / Alias -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="userAliasInput">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">alternate_email</span>
+<span>Correo o alias de respaldo</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline font-normal">(Opcional)</span>
+</label>
+<input class="w-full h-[50px] px-4 bg-surface-container-low text-on-surface rounded-xl font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-0 shadow-inner" id="userAliasInput" placeholder="sofia.enfoque@planit.local" type="email"/>
+</div>
+<!-- 4-Digit Local PIN Component -->
+<div class="flex flex-col gap-2 p-space-md bg-surface-container-lowest rounded-2xl shadow-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+<span>Crear PIN local (4 dígitos)</span>
+</label>
+<button class="flex items-center gap-1 text-primary hover:text-primary-container font-label-sm text-label-sm" id="biometricToggleBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<span>Habilitar Huella</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-2 mt-1">
+<input class="pin-digit w-14 h-14 text-center text-xl font-headline-md font-bold bg-surface-container-low rounded-xl focus:bg-surface-container-lowest focus:text-primary focus:outline-none shadow-sm" inputmode="numeric" maxlength="1" type="password" value="2"/>
+<input class="pin-digit w-14 h-14 text-center text-xl font-headline-md font-bold bg-surface-container-low rounded-xl focus:bg-surface-container-lowest focus:text-primary focus:outline-none shadow-sm" inputmode="numeric" maxlength="1" type="password" value="0"/>
+<input class="pin-digit w-14 h-14 text-center text-xl font-headline-md font-bold bg-surface-container-low rounded-xl focus:bg-surface-container-lowest focus:text-primary focus:outline-none shadow-sm" inputmode="numeric" maxlength="1" type="password" value="2"/>
+<input class="pin-digit w-14 h-14 text-center text-xl font-headline-md font-bold bg-surface-container-low rounded-xl focus:bg-surface-container-lowest focus:text-primary focus:outline-none shadow-sm" inputmode="numeric" maxlength="1" type="password" value="5"/>
+<button aria-label="Mostrar u ocultar PIN" class="w-12 h-14 flex items-center justify-center bg-surface-container text-on-surface-variant rounded-xl active:scale-95 transition-transform" id="togglePinMaskBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pinVisibilityIcon">visibility</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Protege tu diario de tareas si prestas tu móvil.
+        </p>
+</div>
+<!-- Primary Goal Selection Chips/Cards -->
+<fieldset class="flex flex-col gap-2">
+<legend class="font-label-md text-label-md text-on-surface font-semibold mb-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">flag</span>
+<span>¿Cuál es tu objetivo principal con PLANIT?</span>
+</legend>
+<div class="grid grid-cols-1 gap-2.5" id="goalOptionsContainer">
+<!-- Option 1: Studies -->
+<label class="goal-card flex items-center justify-between p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Estudios y Exámenes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gestión de materias y tareas académicas</span>
+</div>
+</div>
+<input checked="" class="hidden" name="planitGoal" type="radio" value="studies"/>
+<div class="goal-checkbox w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+</label>
+<!-- Option 2: Work -->
+<label class="goal-card flex items-center justify-between p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">work</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Proyectos de Trabajo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Metas diarias y foco profesional</span>
+</div>
+</div>
+<input class="hidden" name="planitGoal" type="radio" value="work"/>
+<div class="goal-checkbox w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+</label>
+<!-- Option 3: Wellness & Habits -->
+<label class="goal-card flex items-center justify-between p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm cursor-pointer transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">self_improvement</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Bienestar y Hábitos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Equilibrio de vida y rutinas conscientes</span>
+</div>
+</div>
+<input class="hidden" name="planitGoal" type="radio" value="wellness"/>
+<div class="goal-checkbox w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+</label>
+</div>
+</fieldset>
+<!-- Favorite Planning Routine Hours -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span>¿Cuándo prefieres planificar tu día?</span>
+</label>
+<div class="grid grid-cols-3 gap-2" id="routineButtonsContainer">
+<button class="routine-btn py-2.5 px-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md flex flex-col items-center gap-1 shadow-sm transition-all" data-time="morning" type="button">
+<span class="material-symbols-outlined text-[18px]">light_mode</span>
+<span>Mañanas</span>
+<span class="font-label-sm text-[10px] opacity-80">8:00 AM</span>
+</button>
+<button class="routine-btn py-2.5 px-2 rounded-xl bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 shadow-sm transition-all hover:bg-surface-container-low" data-time="afternoon" type="button">
+<span class="material-symbols-outlined text-[18px]">wb_twilight</span>
+<span>Tardes</span>
+<span class="font-label-sm text-[10px] opacity-80">6:00 PM</span>
+</button>
+<button class="routine-btn py-2.5 px-2 rounded-xl bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex flex-col items-center gap-1 shadow-sm transition-all hover:bg-surface-container-low" data-time="night" type="button">
+<span class="material-symbols-outlined text-[18px]">bedtime</span>
+<span>Noches</span>
+<span class="font-label-sm text-[10px] opacity-80">9:00 PM</span>
+</button>
+</div>
+</div>
+<!-- Main Submit CTA Button -->
+<div class="flex flex-col gap-3 pt-2">
+<button class="w-full h-[54px] bg-primary-container text-on-primary rounded-full font-label-lg text-label-lg shadow-lg flex items-center justify-center gap-2 hover:bg-primary active:scale-[0.98] transition-all" id="createSpaceSubmitBtn" type="button">
+<span>Crear mi espacio y empezar ✨</span>
+</button>
+<!-- Secondary Local Actions -->
+<div class="flex items-center justify-between px-2 pt-1 font-label-md text-label-md">
+<button class="text-primary hover:underline flex items-center gap-1" id="restoreBackupBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">settings_backup_restore</span>
+<span>Restaurar copia local</span>
+</button>
+<button class="text-secondary hover:text-on-surface" id="guestAccessBtn" type="button">
+            Modo invitado
+          </button>
+</div>
+</div>
+</form>
+<!-- Privacy & Local Vault Security Guarantee Badge -->
+<footer class="mt-auto pt-4 pb-6 flex flex-col items-center gap-2 text-center">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-tertiary">lock</span>
+<span>Cifrado local AES-256 • Cero anuncios • Privacidad garantizada</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline max-w-[280px]">
+        PLANIT opera íntegramente en tu almacenamiento interno sin telemetría ni rastreo personal.
+      </p>
+</footer>
+</main>
+<!-- ========================================== -->
+<!-- MODAL: SUCCESS CONFIRMATION CELEBRATION   -->
+<!-- ========================================== -->
+<aside aria-modal="true" class="fixed inset-0 z-50 bg-[#191932]/50 backdrop-blur-sm flex items-end justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" id="successModal" role="dialog">
+<div class="w-full max-w-sm bg-surface-container-lowest rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center transform translate-y-8 transition-transform duration-300" id="modalCard">
+<div class="w-16 h-16 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-tertiary-container mb-4 shadow-md">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold mb-1">¡Espacio Configurado!</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">¡Bienvenida/o a bordo, <span id="modalUserName">Sofía</span>!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 mb-6">
+        Tu espacio personal y seguro está listo con tu rutina de enfoque seleccionada. Empieza a dominar tu día con serenidad.
+      </p>
+<button class="w-full h-12 bg-primary-container text-on-primary rounded-full font-label-lg text-label-lg shadow-md hover:bg-primary active:scale-95 transition-all" id="closeModalBtn" type="button">
+        Entrar a mi agenda diaria →
+      </button>
+</div>
+</aside>
+</div>
+<script>
+(() => {
+  // DOM References
+  const splashLayer = document.getElementById('splashLayer');
+  const registrationLayer = document.getElementById('registrationLayer');
+  const progressBar = document.getElementById('splashProgressBar');
+  const statusText = document.getElementById('splashStatusText');
+  const percentText = document.getElementById('splashPercent');
+  const startNowBtn = document.getElementById('startNowBtn');
+  const skipSplashBtn = document.getElementById('skipSplashBtn');
+  const replayTransitionBtn = document.getElementById('replayTransitionBtn');
+  const userNameInput = document.getElementById('userNameInput');
+  const avatarInitial = document.getElementById('avatarInitial');
+  const avatarCycleBtn = document.getElementById('avatarCycleBtn');
+  const clearNameBtn = document.getElementById('clearNameBtn');
+  const createSpaceSubmitBtn = document.getElementById('createSpaceSubmitBtn');
+  const successModal = document.getElementById('successModal');
+  const modalCard = document.getElementById('modalCard');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const modalUserName = document.getElementById('modalUserName');
+  const togglePinMaskBtn = document.getElementById('togglePinMaskBtn');
+  const pinVisibilityIcon = document.getElementById('pinVisibilityIcon');
+  const biometricToggleBtn = document.getElementById('biometricToggleBtn');
+  const restoreBackupBtn = document.getElementById('restoreBackupBtn');
+  const guestAccessBtn = document.getElementById('guestAccessBtn');
+
+  // State
+  let progressInterval = null;
+  let hasTransitioned = false;
+  let pinMasked = true;
+  const avatarList = ['S', '🌱', '🦊', '⚡', '🌸', '🎯', '✨'];
+  let avatarIndex = 0;
+
+  // Initialize and run simulated splash progress
+  function startSplashSimulation() {
+    hasTransitioned = false;
+    let current = 0;
+    
+    // Reset layers visually
+    splashLayer.classList.remove('opacity-0', 'pointer-events-none', 'scale-105', 'blur-sm');
+    splashLayer.classList.add('opacity-100');
+    registrationLayer.classList.add('opacity-0', 'pointer-events-none', 'translate-y-8');
+    registrationLayer.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+    progressBar.style.width = '0%';
+    percentText.textContent = '0%';
+    statusText.textContent = 'Iniciando espacio personal...';
+
+    clearInterval(progressInterval);
+    progressInterval = setInterval(() => {
+      current += 4;
+      if (current > 100) current = 100;
+      
+      progressBar.style.width = current + '%';
+      percentText.textContent = current + '%';
+
+      if (current === 40) {
+        statusText.textContent = 'Preparando bóveda de datos offline...';
+      } else if (current === 80) {
+        statusText.textContent = 'Configurando hábitos conscientes...';
+      }
+
+      if (current >= 100) {
+        clearInterval(progressInterval);
+        setTimeout(() => {
+          triggerTransitionToRegistration();
+        }, 350);
+      }
+    }, 60);
+  }
+
+  // Smooth Transition Splash -> Registration
+  function triggerTransitionToRegistration() {
+    if (hasTransitioned) return;
+    hasTransitioned = true;
+    clearInterval(progressInterval);
+
+    // Splash smooth fade-out and upscale
+    splashLayer.classList.add('opacity-0', 'pointer-events-none', 'scale-105', 'blur-sm');
+    
+    // Smooth reveal registration form
+    setTimeout(() => {
+      registrationLayer.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-8');
+      registrationLayer.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    }, 280);
+  }
+
+  // Interactive Event Handlers
+  startNowBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    triggerTransitionToRegistration();
+  });
+
+  skipSplashBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    triggerTransitionToRegistration();
+  });
+
+  splashLayer.addEventListener('click', () => {
+    triggerTransitionToRegistration();
+  });
+
+  replayTransitionBtn.addEventListener('click', () => {
+    startSplashSimulation();
+  });
+
+  // Avatar cycle
+  avatarCycleBtn.addEventListener('click', () => {
+    avatarIndex = (avatarIndex + 1) % avatarList.length;
+    avatarInitial.textContent = avatarList[avatarIndex];
+  });
+
+  document.querySelectorAll('.avatar-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      avatarInitial.textContent = btn.getAttribute('data-val');
+    });
+  });
+
+  // Name sync
+  userNameInput.addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    if (val.length > 0) {
+      avatarInitial.textContent = val.charAt(0).toUpperCase();
+    }
+  });
+
+  clearNameBtn.addEventListener('click', () => {
+    userNameInput.value = '';
+    avatarInitial.textContent = '•';
+    userNameInput.focus();
+  });
+
+  // PIN digits automatic next-focus
+  const pinInputs = document.querySelectorAll('.pin-digit');
+  pinInputs.forEach((input, index) => {
+    input.addEventListener('input', (e) => {
+      if (input.value.length === 1 && index < pinInputs.length - 1) {
+        pinInputs[index + 1].focus();
+      }
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && input.value.length === 0 && index > 0) {
+        pinInputs[index - 1].focus();
+      }
+    });
+  });
+
+  togglePinMaskBtn.addEventListener('click', () => {
+    pinMasked = !pinMasked;
+    pinInputs.forEach(input => {
+      input.type = pinMasked ? 'password' : 'text';
+    });
+    pinVisibilityIcon.textContent = pinMasked ? 'visibility' : 'visibility_off';
+  });
+
+  biometricToggleBtn.addEventListener('click', () => {
+    const icon = biometricToggleBtn.querySelector('.material-symbols-outlined');
+    const span = biometricToggleBtn.querySelector('span:last-child');
+    if (span.textContent === 'Habilitar Huella') {
+      span.textContent = 'Huella Activa ✓';
+      span.classList.add('text-tertiary', 'font-bold');
+      icon.classList.add('text-tertiary');
+    } else {
+      span.textContent = 'Habilitar Huella';
+      span.classList.remove('text-tertiary', 'font-bold');
+      icon.classList.remove('text-tertiary');
+    }
+  });
+
+  // Goal Cards Interactive Single-select
+  const goalCards = document.querySelectorAll('.goal-card');
+  goalCards.forEach(card => {
+    card.addEventListener('click', () => {
+      goalCards.forEach(c => {
+        const check = c.querySelector('.goal-checkbox');
+        const radio = c.querySelector('input[type="radio"]');
+        const iconContainer = c.querySelector('.rounded-xl');
+        radio.checked = false;
+        check.classList.remove('bg-tertiary-container', 'text-on-tertiary');
+        check.classList.add('bg-surface-container-high', 'text-transparent');
+        iconContainer.classList.remove('bg-secondary-container', 'text-primary-container');
+        iconContainer.classList.add('bg-surface-container', 'text-secondary');
+      });
+
+      const currentRadio = card.querySelector('input[type="radio"]');
+      const currentCheck = card.querySelector('.goal-checkbox');
+      const currentIconContainer = card.querySelector('.rounded-xl');
+      currentRadio.checked = true;
+      currentCheck.classList.add('bg-tertiary-container', 'text-on-tertiary');
+      currentCheck.classList.remove('bg-surface-container-high', 'text-transparent');
+      currentIconContainer.classList.add('bg-secondary-container', 'text-primary-container');
+      currentIconContainer.classList.remove('bg-surface-container', 'text-secondary');
+    });
+  });
+
+  // Routine Hours Interactive Tabs
+  const routineBtns = document.querySelectorAll('.routine-btn');
+  routineBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      routineBtns.forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary');
+        b.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary');
+      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+    });
+  });
+
+  // Submit and modal triggers
+  createSpaceSubmitBtn.addEventListener('click', () => {
+    const finalName = userNameInput.value.trim() || 'Viajero/a';
+    modalUserName.textContent = finalName;
+    successModal.classList.remove('opacity-0', 'pointer-events-none');
+    successModal.classList.add('opacity-100');
+    modalCard.classList.remove('translate-y-8');
+    modalCard.classList.add('translate-y-0');
+  });
+
+  closeModalBtn.addEventListener('click', () => {
+    successModal.classList.add('opacity-0', 'pointer-events-none');
+    successModal.classList.remove('opacity-100');
+    modalCard.classList.add('translate-y-8');
+    modalCard.classList.remove('translate-y-0');
+  });
+
+  restoreBackupBtn.addEventListener('click', () => {
+    alert('Buscando archivo de respaldo planit_backup.aes en descargas locales...');
+  });
+
+  guestAccessBtn.addEventListener('click', () => {
+    userNameInput.value = 'Invitado Zen';
+    avatarInitial.textContent = '✨';
+    createSpaceSubmitBtn.click();
+  });
+
+  // Auto boot
+  startSplashSimulation();
+})();
+</script></main></body></html>
